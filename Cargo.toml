@@ -1,0 +1,20 @@
+[package]
+name = "paperanywhere-proto"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/paperanywhere/proto"
+description = "Wire types shared between the paperanywhere backend and firmware. no_std + alloc compatible."
+keywords = ["esp32", "epaper", "no_std", "embedded", "serde"]
+categories = ["embedded", "no-std", "data-structures"]
+
+[features]
+default = ["std"]
+std = ["serde/std", "ulid/std"]
+
+[dependencies]
+serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
+ulid = { version = "1", default-features = false, features = ["serde"] }
+
+[dev-dependencies]
+serde_json = "1"
