@@ -10,11 +10,13 @@ categories = ["embedded", "no-std", "data-structures"]
 
 [features]
 default = ["std"]
-std = ["serde/std", "ulid/std"]
+std = ["serde/std"]
 
 [dependencies]
 serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
-ulid = { version = "1", default-features = false, features = ["serde"] }
-
-[dev-dependencies]
-serde_json = "1"
+# ulid: `std` is enabled unconditionally because ulid 1.2.1's serde
+# impl references `String` without a `use alloc::string::String;`
+# (works only when std is in scope). ulid/std just adds the `rand`
+# crate which has its own no_std + alloc story, so this is safe to
+# carry on the firmware side too.
+ulid = { version = "1", default-features = false, features = ["serde", "std"] }

@@ -17,12 +17,16 @@ mod messages;
 mod panel;
 mod power;
 pub mod provisioning;
+mod state;
 
 pub use ids::*;
 pub use messages::*;
 pub use panel::*;
 pub use power::*;
 pub use provisioning::{ProvBlob, ProvError};
+pub use state::{
+    AckPhase, DeviceAck, DeviceIdentity, DeviceRegistration, DeviceState, FirmwareUpdate, ImageRef,
+};
 
 /// Protocol version advertised in `ServerMsg::Hello`. Bump on breaking changes.
 pub const PROTOCOL_VERSION: u16 = 1;
