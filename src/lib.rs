@@ -12,15 +12,29 @@ extern crate alloc;
 use alloc::string::String;
 use serde::{Deserialize, Serialize};
 
+// ── ULID-dependent modules ────────────────────────────────────
+//
+// `ids` + `messages` use `ulid::Ulid`, which pulls a serde impl
+// that only compiles when `std` is in scope (ulid 1.2.1 references
+// bare `String` in its serde.rs). The firmware builds no_std + alloc
+// only and doesn't consume the WebSocket message envelope yet, so
+// these are gated behind the `ws` feature. Backend keeps them on
+// via the default-on `std` feature; firmware turns them off.
+#[cfg(feature = "ws")]
 mod ids;
+#[cfg(feature = "ws")]
 mod messages;
+
 mod panel;
 mod power;
 pub mod provisioning;
 mod state;
 
+#[cfg(feature = "ws")]
 pub use ids::*;
+#[cfg(feature = "ws")]
 pub use messages::*;
+
 pub use panel::*;
 pub use power::*;
 pub use provisioning::{ProvBlob, ProvError};
